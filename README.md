@@ -1,59 +1,207 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# FindIt - Sistem Informasi Barang Hilang dan Ditemukan
 
-## About Laravel
+**FindIt** merupakan sistem informasi berbasis web yang dirancang untuk membantu mahasiswa dan civitas akademika Universitas Nusantara PGRI Kediri dalam melaporkan, mencari, dan mengelola informasi barang hilang maupun ditemukan di lingkungan kampus.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1. Latar Belakang
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Informasi mengenai barang hilang dan ditemukan di lingkungan kampus sering kali disampaikan melalui grup WhatsApp atau komunikasi secara langsung. Cara tersebut belum sepenuhnya efektif karena informasi mudah tertumpuk, sulit ditelusuri, dan belum memiliki proses verifikasi yang terstruktur.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+FindIt dikembangkan sebagai solusi melalui platform terpusat yang memungkinkan pengguna membuat laporan, mencari informasi barang, serta mengajukan klaim kepemilikan dengan proses verifikasi oleh admin.
 
-## Learning Laravel
+## 2. Identifikasi Masalah
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Beberapa permasalahan yang menjadi dasar pengembangan FindIt:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Informasi barang hilang dan ditemukan masih tersebar.
+- Belum tersedia platform khusus untuk mengelola laporan barang.
+- Informasi yang beredar belum tentu terverifikasi.
+- Proses klaim kepemilikan belum terdokumentasi dengan baik.
+- Belum tersedia pencatatan serah terima barang secara terstruktur.
 
-## Laravel Sponsors
+## 3. Tujuan Sistem
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+FindIt dikembangkan untuk:
 
-### Premium Partners
+- Memusatkan informasi barang hilang dan ditemukan.
+- Mempermudah proses pelaporan dan pencarian barang.
+- Membantu admin melakukan verifikasi laporan.
+- Mengelola pengajuan klaim kepemilikan.
+- Mendokumentasikan proses pengembalian barang.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 4. Keterkaitan dengan SDGs
 
-## Contributing
+FindIt mengacu pada **Sustainable Development Goals (SDGs) ke-16: Peace, Justice and Strong Institutions**.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Keterkaitan tersebut berfokus pada:
 
-## Code of Conduct
+- Target 16.6: Mendukung pengelolaan informasi dan pelayanan yang lebih efektif, transparan, serta akuntabel.
+- Target 16.7: Mendukung pelayanan yang responsif dan melibatkan pengguna.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Kontribusi FindIt terhadap SDG 16 bersifat tidak langsung melalui penerapan sistem informasi yang lebih terstruktur di lingkungan kampus.
 
-## Security Vulnerabilities
+## 5. Pengguna Sistem
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+FindIt memiliki dua jenis pengguna:
 
-## License
+| Pengguna | Hak Akses |
+|---|---|
+| Mahasiswa dan Civitas Akademika | Registrasi, login, membuat laporan, mencari barang, mengajukan klaim, dan melihat status laporan |
+| Admin | Memverifikasi laporan, memeriksa klaim, mengelola data, dan mencatat serah terima barang |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 6. Alur Kerja Sistem
+
+1. Pengguna melakukan registrasi dan login menggunakan identitas kampus.
+2. Pengguna membuat laporan barang hilang atau ditemukan.
+3. Admin memeriksa dan memverifikasi laporan.
+4. Laporan yang disetujui ditampilkan dalam katalog FindIt.
+5. Pengguna yang merasa memiliki barang dapat mengajukan klaim dengan bukti pendukung.
+6. Admin memeriksa pengajuan klaim.
+7. Jika klaim disetujui, proses serah terima barang dicatat oleh admin.
+
+## 7. Fitur Utama
+
+| Fitur | Keterangan |
+|---|---|
+| Autentikasi | Registrasi dan login pengguna |
+| Pelaporan Barang | Membuat laporan kehilangan atau penemuan |
+| Katalog Barang | Melihat informasi barang yang telah diverifikasi |
+| Pencarian Barang | Mencari barang berdasarkan nama atau kategori |
+| Pengajuan Klaim | Mengajukan kepemilikan barang dengan bukti |
+| Verifikasi Admin | Memeriksa laporan dan klaim |
+| Riwayat Status | Memantau perkembangan laporan dan klaim |
+| Serah Terima | Mencatat proses pengembalian barang |
+
+## 8. Rancangan Basis Data
+
+FindIt menggunakan lima tabel utama:
+
+| Tabel | Fungsi |
+|---|---|
+| users | Menyimpan data akun pengguna dan admin |
+| items | Menyimpan informasi barang |
+| reports | Menyimpan laporan kehilangan dan penemuan |
+| claims | Menyimpan pengajuan klaim kepemilikan |
+| handover_records | Menyimpan catatan serah terima barang |
+
+Pemisahan tabel dilakukan agar setiap proses memiliki struktur data dan tanggung jawab yang jelas.
+
+## 9. Teknologi yang Digunakan
+
+- PHP
+- Laravel
+- MySQL
+- XAMPP
+- HTML
+- CSS
+- JavaScript
+- Bootstrap 5
+- Git dan GitHub
+- Visual Studio Code
+
+## 10. Pembagian Tugas Tim
+
+| Anggota | Tanggung Jawab |
+|---|---|
+| Hasya | Modul Items, integrasi sistem, dan koordinasi tim |
+| Dhea | Modul Reports |
+| Kisi | Modul Claims |
+| Seva | Modul Handover Records |
+
+Pengembangan dilakukan secara kolaboratif menggunakan Git dan GitHub agar setiap anggota dapat mengerjakan modul masing-masing dalam satu repository.
+
+## 11. Keamanan Sistem
+
+Beberapa aspek keamanan yang diperhatikan:
+
+- Kata sandi disimpan menggunakan metode hashing.
+- Hak akses admin dan pengguna dibedakan.
+- Laporan harus melalui proses verifikasi.
+- Bukti klaim tidak ditampilkan secara publik.
+- Serah terima hanya dicatat setelah klaim disetujui.
+
+## 12. Cara Instalasi dan Menjalankan Project
+
+### Persyaratan
+
+- PHP
+- Composer
+- MySQL
+- Git
+
+### Langkah Instalasi
+
+1. Clone repository:
+
+   ```bash
+   git clone URL_REPOSITORY
+   ```
+
+2. Masuk ke folder project:
+
+   ```bash
+   cd findit-kampus
+   ```
+
+3. Instal dependency:
+
+   ```bash
+   composer install
+   ```
+
+4. Salin file `.env.example` menjadi `.env`.
+
+5. Buat application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+6. Buat database MySQL dengan nama `findit_kampus`.
+
+7. Atur konfigurasi database pada file `.env`:
+
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=findit_kampus
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+8. Jalankan migration:
+
+   ```bash
+   php artisan migrate
+   ```
+
+9. Jalankan server Laravel:
+
+   ```bash
+   php artisan serve
+   ```
+
+10. Buka browser dan akses:
+
+   ```text
+   http://127.0.0.1:8000
+   ```
+
+## 13. Status Pengembangan
+
+**Status: Dalam Tahap Pengembangan**
+
+Pengembangan FindIt dilakukan secara bertahap, mulai dari perancangan basis data, pembuatan modul, integrasi sistem, hingga pengujian aplikasi.
+
+Fitur dinyatakan selesai setelah berhasil diimplementasikan dan diuji.
+
+## 14. Penutup
+
+FindIt dirancang bukan sekadar sebagai media pengumuman barang hilang, tetapi sebagai sistem informasi yang membantu mengelola proses pelaporan hingga pengembalian barang secara lebih terstruktur.
+
+Melalui pengembangan ini, kami menerapkan konsep analisis sistem, perancangan basis data, pemrograman web, serta kolaborasi pengembangan perangkat lunak untuk menjawab permasalahan nyata di lingkungan kampus.
+
+---
+
+**FindIt - Temukan Informasi, Kembalikan Kepemilikan.**
