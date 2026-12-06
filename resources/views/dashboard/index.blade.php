@@ -15,7 +15,7 @@
             <h2>Data Barang</h2>
             <p>Modul HASYA</p>
         </a>
-        <a class="module-card" href="{{ route('reports.index') }}">
+        <a class="module-card" href="{{ route('laporan.index') }}">
             <span class="module-number">02</span>
             <h2>Laporan</h2>
             <p>Modul DHEA</p>
