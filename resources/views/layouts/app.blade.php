@@ -14,7 +14,7 @@
         <nav class="site-nav" aria-label="Navigasi utama">
             <a href="{{ route('dashboard') }}">Dashboard</a>
             <a href="{{ route('items.index') }}">Barang</a>
-            <a href="{{ route('reports.index') }}">Laporan</a>
+            <a href="{{ route('laporan.index') }}">Laporan</a>
             <a href="{{ route('claims.index') }}">Klaim</a>
             <a href="{{ route('handovers.index') }}">Serah Terima</a>
         </nav>

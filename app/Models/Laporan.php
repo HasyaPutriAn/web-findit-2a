@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class Laporan extends Model
 {
@@ -14,7 +15,7 @@ class Laporan extends Model
 
     protected $fillable = [
         'user_id', 'item_id', 'type', 'location', 'incident_date',
-        'description', 'status', 'admin_note', 'verified_by', 'verified_at',
+        'description', 'image_url', 'image_path', 'status', 'admin_note', 'verified_by', 'verified_at',
     ];
 
     protected function casts(): array
@@ -33,5 +34,14 @@ class Laporan extends Model
     public function verifier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'verified_by');
+    }
+
+    public function getPhotoUrlAttribute(): ?string
+    {
+        if ($this->image_path) {
+            return Storage::disk('public')->url($this->image_path);
+        }
+
+        return $this->image_url ?: null;
     }
 }
