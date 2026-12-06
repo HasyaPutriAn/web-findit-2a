@@ -14,7 +14,7 @@ class Laporan extends Model
 
     protected $fillable = [
         'user_id', 'item_id', 'type', 'location', 'incident_date',
-        'description', 'status', 'admin_note', 'verified_by', 'verified_at',
+        'description', 'image_url', 'status', 'admin_note', 'verified_by', 'verified_at',
     ];
 
     protected function casts(): array
