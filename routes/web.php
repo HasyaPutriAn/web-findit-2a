@@ -9,7 +9,7 @@ use App\Http\Controllers\LaporanController;
 
 Route::view('/', 'dashboard.index')->name('dashboard');
 Route::view('/dashboard', 'dashboard.index')->name('dashboard.index');
-Route::get('/items', [ItemController::class, 'index'])->name('items.index');
+Route::resource('items', ItemController::class);
 Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 Route::get('/claims', [ClaimController::class, 'index'])->name('claims.index');
 Route::get('/handovers', [HandoverRecordController::class, 'index'])->name('handovers.index');
