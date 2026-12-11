@@ -22,6 +22,16 @@
     .lpr-table tbody tr:hover { background: #f7fbfb; }
     .lpr-location { color: var(--lpr-navy); font-weight: 750; }
     .lpr-secondary { display: block; max-width: 260px; margin-top: 5px; color: var(--lpr-muted); font-size: .82rem; line-height: 1.45; }
+    .lpr-photo-link { display: inline-grid; justify-items: start; gap: 7px; color: var(--lpr-text-teal); font-size: .8rem; font-weight: 750; text-decoration: none; }
+    .lpr-photo-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .lpr-photo-link:hover .lpr-photo { border-color: var(--lpr-teal); box-shadow: 0 7px 16px rgb(18 61 82 / 14%); transform: scale(1.015); }
+    .lpr-photo-link:focus-visible .lpr-photo { border-color: var(--lpr-teal); }
+    .lpr-photo { display: block; width: 112px; height: 72px; border: 3px solid #fff; border-radius: 10px; outline: 1px solid #cbdde2; object-fit: cover; background: #edf4f5; box-shadow: 0 5px 12px rgb(18 61 82 / 8%); transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+    .lpr-photo-fallback { display: grid; min-height: 72px; width: 112px; place-items: center; border: 1px dashed #bfd0d7; border-radius: 10px; background: #f4f7f9; color: var(--lpr-muted); font-size: .78rem; line-height: 1.35; text-align: center; }
+    .lpr-photo-open { display: inline-flex; align-items: center; gap: 5px; }
+    .lpr-photo-open::after { content: "↗"; font-size: .95rem; line-height: 1; }
+    .lpr-no-photo { display: inline-flex; min-height: 72px; min-width: 112px; align-items: center; justify-content: center; border: 1px dashed #bfd0d7; border-radius: 10px; background: #f7f9fa; color: var(--lpr-muted); font-size: .78rem; text-align: center; }
+    .lpr-page [hidden] { display: none !important; }
     .lpr-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 10px; font-size: .75rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
     .lpr-badge--type { background: #e7f3f2; color: #12675e; }
     .lpr-badge--pending { background: #fff3d4; color: #805a0b; }
@@ -73,6 +83,7 @@
                 <thead>
                     <tr>
                         <th scope="col">Lokasi</th>
+                        <th scope="col">Foto</th>
                         <th scope="col">Jenis</th>
                         <th scope="col">Tanggal kejadian</th>
                         <th scope="col">Status</th>
@@ -88,6 +99,17 @@
                         @endphp
                         <tr>
                             <td data-label="Lokasi"><span class="lpr-location">{{ $item->location }}</span></td>
+                            <td data-label="Foto">
+                                @if ($item->photo_url)
+                                    <a class="lpr-photo-link" href="{{ $item->photo_url }}" target="_blank" rel="noopener noreferrer" aria-label="Buka foto laporan {{ $item->location }}">
+                                        <img class="lpr-photo" src="{{ $item->photo_url }}" alt="Foto laporan {{ $item->location }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.querySelector('.lpr-photo-open').hidden=true;this.parentElement.querySelector('.lpr-photo-fallback').hidden=false;">
+                                        <span class="lpr-photo-open">Buka foto</span>
+                                        <span class="lpr-photo-fallback" hidden>Foto tidak dapat dimuat</span>
+                                    </a>
+                                @else
+                                    <span class="lpr-no-photo">Belum ada foto</span>
+                                @endif
+                            </td>
                             <td data-label="Jenis"><span class="lpr-badge lpr-badge--type">{{ $item->type === 'lost' ? 'Hilang' : 'Ditemukan' }}</span></td>
                             <td data-label="Tanggal kejadian">{{ $item->incident_date->format('d M Y') }}</td>
                             <td data-label="Status"><span class="lpr-badge lpr-badge--{{ $statusClass }}">{{ $statusLabel }}</span></td>
