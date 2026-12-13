@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Klaim Barang | FINDIT-KAMPUS')
+@section('title', 'Klaim Barang | FindIt Kampus')
 
 @section('content')
 @php
@@ -75,16 +75,15 @@
     .clm-proof-box { background: #f8fafb; border: 1px solid #e6eef0; border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; color: #172b3a; line-height: 1.5; }
     .clm-claimant { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.84rem; color: #60737e; border-top: 1px solid #eef3f4; padding-top: 12px; }
     .clm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .clm-empty { display: none; text-align: center; padding: 36px 20px; background: #fff; border: 1px solid #dce6e8; border-radius: 14px; color: #60737e; margin-top: 18px; }
     .clm-modal-backdrop { position: fixed; inset: 0; background: rgb(18 59 80 / 50%); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
     .clm-modal-backdrop.open { display: flex; }
-    .clm-modal { background: #fff; border-radius: 16px; max-width: 540px; width: 100%; padding: 26px; border: 1px solid #dce6e8; box-shadow: 0 20px 40px rgb(18 59 80 / 20%); max-height: 90vh; overflow-y: auto; }
+    .clm-modal { background: #fff; border-radius: 16px; max-width: 540px; width: 100%; padding: 26px; border: 1px solid #dce6e8; box-shadow: 0 20px 40px rgb(18 59 80 / 20%); }
     .clm-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .clm-modal-head h3 { margin: 0; font-size: 1.2rem; color: #123b50; }
     .clm-close { background: none; border: none; font-size: 1.4rem; color: #60737e; cursor: pointer; }
     .clm-field, .clm-textarea { width: 100%; padding: 10px 12px; border: 1px solid #dce6e8; border-radius: 10px; font-size: 0.9rem; font-family: inherit; box-sizing: border-box; margin-top: 5px; margin-bottom: 14px; }
     .clm-label { font-size: 0.84rem; font-weight: 700; color: #172b3a; }
-    .clm-alert-ok { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.9rem; font-weight: 600; }
-    .clm-alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.9rem; font-weight: 600; }
     @media (max-width: 768px) { .clm-stats, .clm-grid { grid-template-columns: 1fr; } .clm-search { width: 100%; } }
 </style>
 
@@ -96,25 +95,6 @@
     </section>
     <button type="button" class="clm-btn clm-btn-primary" onclick="openClaimForm()">+ Ajukan Klaim Barang</button>
 </div>
-
-{{-- Tambahan: Notifikasi sukses / validasi / error --}}
-@if (session('success'))
-    <div class="clm-alert-ok">{{ session('success') }}</div>
-@endif
-
-@if (session('error'))
-    <div class="clm-alert-err">{{ session('error') }}</div>
-@endif
-
-@if ($errors->any())
-    <div class="clm-alert-err">
-        <ul style="margin: 0; padding-left: 18px;">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
 
 <div class="clm-stats">
     <div class="clm-stat">
@@ -195,55 +175,43 @@
     @endforeach
 </div>
 
-<div class="empty-state" id="claimEmpty" style="display: none; margin-top: 16px;">
-    Tidak ada data klaim yang sesuai dengan filter atau pencarian.
+<div class="clm-empty" id="claimEmpty">
+    Tidak ada data klaim yang sesuai dengan filter atau kata kunci pencarian.
 </div>
 
 {{-- Modal Detail Klaim --}}
 <div class="clm-modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
     <div class="clm-modal">
         <div class="clm-modal-head">
-            <h3 id="modalTitle">Detail Pengajuan Klaim</h3>
+            <h3 id="modalTitle">Detail Klaim</h3>
             <button type="button" class="clm-close" onclick="closeModal('detailModal')">&times;</button>
         </div>
         <div id="modalBody" style="font-size: 0.92rem; line-height: 1.6; color: #172b3a;"></div>
     </div>
 </div>
 
-{{-- Modal Form Pengajuan Klaim (Tambahan: terhubung ke route claims.store) --}}
+{{-- Modal Form Pengajuan Klaim --}}
 <div class="clm-modal-backdrop" id="formModal" onclick="if(event.target===this) closeModal('formModal')">
     <div class="clm-modal">
         <div class="clm-modal-head">
             <h3>Form Pengajuan Klaim Barang</h3>
             <button type="button" class="clm-close" onclick="closeModal('formModal')">&times;</button>
         </div>
-        <form action="{{ route('claims.store') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-
-            <label class="clm-label">Barang yang Diklaim *</label>
-            <select name="item_id" id="newItemId" class="clm-field" required>
-                <option value="">-- Pilih Barang --</option>
-                @foreach ($items ?? [] as $item)
-                    <option value="{{ $item->id }}" {{ old('item_id') == $item->id ? 'selected' : '' }}>
-                        {{ $item->nama_barang }} ({{ strtoupper($item->jenis) }})
-                    </option>
-                @endforeach
-            </select>
+        <form onsubmit="submitDemoClaim(event)">
+            <label class="clm-label">Nama Barang yang Diklaim *</label>
+            <input type="text" id="newItemName" class="clm-field" placeholder="Contoh: Kunci Motor Honda + Gantungan" required>
 
             <label class="clm-label">Nama Lengkap Pengklaim *</label>
-            <input type="text" name="claimant_name" id="newClaimantName" class="clm-field" value="{{ old('claimant_name', auth()->user()->name ?? '') }}" placeholder="Nama lengkap mahasiswa/staf" required>
+            <input type="text" id="newClaimantName" class="clm-field" placeholder="Nama lengkap mahasiswa/staf" required>
 
             <label class="clm-label">NIM / NIP / NIK *</label>
-            <input type="text" name="claimant_identity" id="newClaimantId" class="clm-field" value="{{ old('claimant_identity', auth()->user()->nim ?? '') }}" placeholder="Contoh: 2513020013" required>
+            <input type="text" id="newClaimantId" class="clm-field" placeholder="Contoh: 2513020013" required>
 
-            <label class="clm-label">Nomor WhatsApp</label>
-            <input type="text" name="claimant_phone" id="newClaimantPhone" class="clm-field" value="{{ old('claimant_phone') }}" placeholder="08xxxxxxxxxx">
+            <label class="clm-label">Nomor WhatsApp *</label>
+            <input type="text" id="newClaimantPhone" class="clm-field" placeholder="08xxxxxxxxxx" required>
 
             <label class="clm-label">Ciri Khusus / Bukti Kepemilikan *</label>
-            <textarea name="proof_description" id="newProofDesc" rows="3" class="clm-textarea" placeholder="Jelaskan ciri spesifik barang atau isi di dalamnya..." required>{{ old('proof_description') }}</textarea>
-
-            <label class="clm-label">Foto Bukti (Opsional, maks 2MB)</label>
-            <input type="file" name="proof_photo" class="clm-field" accept=".jpg,.jpeg,.png,.webp">
+            <textarea id="newProofDesc" rows="3" class="clm-textarea" placeholder="Jelaskan ciri spesifik barang atau isi di dalamnya..." required></textarea>
 
             <div style="display: flex; gap: 10px; justify-content: flex-end;">
                 <button type="button" class="clm-btn clm-btn-outline" onclick="closeModal('formModal')">Batal</button>
@@ -310,8 +278,45 @@
         document.getElementById(id).classList.remove('open');
     }
 
-    @if ($errors->any() || session('error'))
-        document.addEventListener('DOMContentLoaded', () => openClaimForm());
-    @endif
+    function submitDemoClaim(e) {
+        e.preventDefault();
+        const item = document.getElementById('newItemName').value;
+        const name = document.getElementById('newClaimantName').value;
+        const nim = document.getElementById('newClaimantId').value;
+        const phone = document.getElementById('newClaimantPhone').value;
+        const proof = document.getElementById('newProofDesc').value;
+        const code = 'KLM-2026-' + String(Math.floor(100 + Math.random() * 900));
+
+        const card = document.createElement('article');
+        card.className = 'clm-card';
+        card.dataset.status = 'pending';
+        card.dataset.search = `${code} ${item} ${name} ${nim}`.toLowerCase();
+        card.innerHTML = `
+            <div>
+                <div class="clm-card-top">
+                    <span class="clm-code">${code} · Baru saja</span>
+                    <span class="clm-badge clm-badge-pending">Menunggu Verifikasi</span>
+                </div>
+                <h2 class="clm-title">${item}</h2>
+                <p class="clm-meta">Lokasi ditemukan: <strong>Pos Keamanan Kampus</strong></p>
+                <div class="clm-proof-box" style="margin-top: 12px;">
+                    <strong>Ciri / Bukti Kepemilikan:</strong><br>${proof}
+                </div>
+            </div>
+            <div>
+                <div class="clm-claimant">
+                    <span>Pengklaim: <strong>${name}</strong> (${nim})</span>
+                    <span>${phone}</span>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('claimsGrid').prepend(card);
+        const pendingEl = document.getElementById('statPending');
+        pendingEl.textContent = parseInt(pendingEl.textContent || '0', 10) + 1;
+        e.target.reset();
+        closeModal('formModal');
+        applyClaimFilters();
+    }
 </script>
 @endsection

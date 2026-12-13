@@ -40,7 +40,8 @@ class ItemsModuleTest extends TestCase
         $this->get(route('items.show', $item))
             ->assertOk()
             ->assertSeeText('Laptop kampus')
-            ->assertSeeText('Elektronik');
+            ->assertSeeText('Elektronik')
+            ->assertSee('src="/storage/'.$item->foto.'"', false);
     }
 
     public function test_items_can_be_searched_and_filtered_by_category_and_type(): void

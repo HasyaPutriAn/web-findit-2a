@@ -176,13 +176,19 @@ Beberapa aspek keamanan yang diperhatikan:
    php artisan migrate
    ```
 
-9. Jalankan server Laravel:
+9. Buat tautan agar foto yang diunggah dapat diakses dari browser:
+
+   ```bash
+   php artisan storage:link
+   ```
+
+10. Jalankan server Laravel:
 
    ```bash
    php artisan serve
    ```
 
-10. Buka browser dan akses:
+11. Buka browser dan akses:
 
    ```text
    http://127.0.0.1:8000
