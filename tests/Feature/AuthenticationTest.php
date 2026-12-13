@@ -87,7 +87,7 @@ class AuthenticationTest extends TestCase
             ->assertRedirect(route('admin.dashboard'));
         $this->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSeeText('Tambahkan barang dan unggah fotonya')
+            ->assertSeeText('ADMIN OVERVIEW')
             ->assertSee(route('items.create'), false)
             ->assertDontSee('module-grid');
         $this->get(route('student.dashboard'))->assertForbidden();
