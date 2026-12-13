@@ -20,10 +20,12 @@ class ExampleTest extends TestCase
         $this->get(route('register'))->assertOk();
     }
 
-    public function test_the_dashboard_and_module_pages_are_available(): void
+    public function test_public_module_pages_are_available_and_handover_records_require_admin_access(): void
     {
-        foreach (['/items', '/reports', '/claims', '/handovers'] as $path) {
+        foreach (['/items', '/reports', '/claims'] as $path) {
             $this->get($path)->assertOk();
         }
+
+        $this->get('/handovers')->assertRedirect(route('login'));
     }
 }
