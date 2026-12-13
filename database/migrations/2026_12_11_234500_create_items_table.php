@@ -8,21 +8,23 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('items', function (Blueprint $table) {
+        Schema::create('claims', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_barang', 150);
-            $table->string('kategori', 100)->index();
-            $table->enum('jenis', ['lost', 'found'])->default('found')->index();
-            $table->text('deskripsi');
-            $table->string('warna', 100)->nullable();
-            $table->string('merek', 100)->nullable();
-            $table->string('foto')->nullable();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('item_id')->constrained('items')->cascadeOnDelete();
+            $table->foreignId('laporan_id')->nullable()->constrained('laporan')->nullOnDelete();
+            $table->text('description');
+            $table->string('proof_photo_path')->nullable();
+            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+            $table->text('admin_note')->nullable();
+            $table->foreignId('reviewed_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('reviewed_at')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('items');
+        Schema::dropIfExists('claims');
     }
 };
