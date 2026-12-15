@@ -39,7 +39,7 @@ class Laporan extends Model
     public function getPhotoUrlAttribute(): ?string
     {
         if ($this->image_path) {
-            return Storage::disk('public')->url($this->image_path);
+            return url('/storage/'.ltrim($this->image_path, '/'));
         }
 
         return $this->image_url ?: null;

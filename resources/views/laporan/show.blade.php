@@ -34,8 +34,14 @@
     .lpr-date { margin: 0 0 25px; color: var(--lpr-muted); font-size: .9rem; }
     .lpr-section-title { margin: 0 0 10px; color: var(--lpr-navy); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .lpr-description { margin: 0; color: #46616c; line-height: 1.75; white-space: pre-line; }
-    .lpr-photo { display: block; width: 100%; max-height: 420px; aspect-ratio: 16 / 9; margin: 0 0 24px; border-radius: 12px; object-fit: cover; background: #edf4f5; }
+    .lpr-photo-frame { display: block; position: relative; margin: 0 0 16px; overflow: hidden; border: 1px solid #cbdde2; border-radius: 14px; background: #edf4f5; box-shadow: 0 10px 24px rgb(18 61 82 / 8%); }
+    .lpr-photo { display: block; width: 100%; max-height: 420px; aspect-ratio: 16 / 9; border: 0; object-fit: cover; background: #edf4f5; }
+    .lpr-photo-link { display: inline-flex; min-height: 38px; align-items: center; gap: 7px; margin: 0 0 24px; border: 1px solid #cadbdf; border-radius: 9px; padding: 8px 12px; background: #fff; color: var(--lpr-text-teal); font-size: .86rem; font-weight: 800; text-decoration: none; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+    .lpr-photo-link::after { content: "↗"; font-size: 1rem; line-height: 1; }
+    .lpr-photo-link:hover { border-color: var(--lpr-teal); background: #f1f8f7; text-decoration: underline; text-underline-offset: 3px; transform: translateY(-1px); }
+    .lpr-photo-link:focus-visible { outline: 3px solid var(--lpr-teal); outline-offset: 3px; box-shadow: 0 0 0 3px rgb(15 139 125 / 60%); }
     .lpr-photo-placeholder { display: grid; min-height: 220px; place-content: center; gap: 10px; margin: 0 0 24px; border: 1px dashed #bdd2d6; border-radius: 12px; background: linear-gradient(135deg, #e7f3f2, #f4f7f9); text-align: center; }
+    .lpr-photo-frame .lpr-photo-placeholder { margin: 0; border: 0; border-radius: 0; }
     .lpr-photo-placeholder-icon { display: grid; width: 48px; height: 48px; margin: 0 auto; place-items: center; border-radius: 50%; background: #fff; color: var(--lpr-navy); font-size: 1.25rem; font-weight: 800; box-shadow: 0 5px 14px rgb(18 61 82 / 7%); }
     .lpr-photo-placeholder p { margin: 0; color: var(--lpr-muted); font-size: .88rem; font-weight: 700; }
     .lpr-page [hidden] { display: none !important; }
@@ -98,11 +104,14 @@
             <p class="lpr-date">Tanggal kejadian · {{ $laporan->incident_date->format('d M Y') }}</p>
 
             @if ($laporan->photo_url)
-                <img class="lpr-photo" src="{{ $laporan->photo_url }}" alt="Foto lokasi laporan di {{ $laporan->location }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
-                <div class="lpr-photo-placeholder" hidden>
-                    <span class="lpr-photo-placeholder-icon" aria-hidden="true">⌖</span>
-                    <p>Foto lokasi tidak dapat dimuat</p>
-                </div>
+                <figure class="lpr-photo-frame">
+                    <img class="lpr-photo" src="{{ $laporan->photo_url }}" alt="Foto lokasi laporan di {{ $laporan->location }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+                    <div class="lpr-photo-placeholder" hidden>
+                        <span class="lpr-photo-placeholder-icon" aria-hidden="true">⌖</span>
+                        <p>Foto lokasi tidak dapat dimuat</p>
+                    </div>
+                </figure>
+                <a class="lpr-photo-link" href="{{ $laporan->photo_url }}" target="_blank" rel="noopener noreferrer">Buka foto ukuran penuh</a>
             @else
                 <div class="lpr-photo-placeholder">
                     <span class="lpr-photo-placeholder-icon" aria-hidden="true">⌖</span>
