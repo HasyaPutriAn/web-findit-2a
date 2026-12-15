@@ -101,7 +101,6 @@
                             <td data-label="Aksi">
                                 <span class="lpr-actions">
                                     <a class="lpr-link" href="{{ route('laporan.show', $item->id) }}">Detail</a>
-                                    <a class="lpr-button lpr-button--small" href="{{ route('laporan.edit', $item->id) }}">Edit</a>
                                 </span>
                             </td>
                         </tr>

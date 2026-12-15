@@ -145,7 +145,7 @@
 
             <div class="lpr-actions">
                 <button class="lpr-button" type="submit">Simpan Perubahan</button>
-                <a class="lpr-button lpr-button--light" href="{{ route('laporan.saya') }}">Batal</a>
+                <a class="lpr-button lpr-button--light" href="{{ route('laporan.show', $laporan) }}">Batal</a>
             </div>
         </form>
     </div>
