@@ -99,7 +99,7 @@ class LaporanController extends Controller
     public function show(Laporan $laporan)
     {
         abort_unless(
-            $laporan->status === 'approved' || $this->bolehKelola($laporan),
+            $laporan->status === 'approved' || $this->bolehMelihat($laporan),
             404
         );
 
@@ -151,14 +151,6 @@ class LaporanController extends Controller
         } else {
             unset($data['image_url']);
             unset($data['image_path']);
-        }
-
-        // Kalau pemilik mengubah isi, laporan diverifikasi ulang
-        if (! $this->isAdmin()) {
-            $data['status'] = 'pending';
-            $data['verified_by'] = null;
-            $data['verified_at'] = null;
-            $data['admin_note'] = null;
         }
 
         try {
@@ -275,31 +267,24 @@ class LaporanController extends Controller
         return $data;
     }
 
-    // SEMENTARA: sebelum login ada, di laptop (APP_ENV=local) dipakai user pertama
     private function pengguna(): ?User
     {
-        return auth()->user() ?? (app()->isLocal() ? User::query()->first() : null);
+        return auth()->user();
     }
 
-    // SEMENTARA: tanpa login di laptop dianggap admin agar bisa dites.
-    // Setelah login ada, admin = kolom users.role bernilai 'admin' (tanya ketua).
     private function isAdmin(): bool
     {
-        if (! auth()->check()) {
-            return app()->isLocal();
-        }
-
-        return auth()->user()->role === 'admin';
+        return auth()->check() && auth()->user()->role === 'admin';
     }
 
-    private function bolehKelola(Laporan $laporan): bool
+    private function bolehMelihat(Laporan $laporan): bool
     {
         return $this->isAdmin() || $laporan->user_id === $this->pengguna()?->id;
     }
 
     private function otorisasi(Laporan $laporan): void
     {
-        abort_unless($this->bolehKelola($laporan), 403, 'Anda tidak berhak mengubah laporan ini.');
+        abort_unless($this->isAdmin(), 403, 'Hanya admin yang dapat mengelola laporan.');
     }
 
     private function deleteStoredImage(?string $path): bool

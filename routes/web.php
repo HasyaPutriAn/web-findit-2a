@@ -39,7 +39,17 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/handovers', [HandoverRecordController::class, 'index'])->name('handovers.index');
     Route::post('/handovers', [HandoverRecordController::class, 'store'])->name('handovers.store');
 });
-Route::get('laporan/saya', [LaporanController::class, 'saya'])->name('laporan.saya');
-Route::patch('laporan/{laporan}/verifikasi', [LaporanController::class, 'verifikasi'])->name('laporan.verifikasi');
+Route::middleware('auth')->group(function () {
+    Route::get('laporan/saya', [LaporanController::class, 'saya'])->name('laporan.saya');
+    Route::get('laporan/create', [LaporanController::class, 'create'])->name('laporan.create');
+    Route::post('laporan', [LaporanController::class, 'store'])->name('laporan.store');
+});
 Route::resource('laporan', LaporanController::class)
+    ->only(['index', 'show'])
     ->parameters(['laporan' => 'laporan']);
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('laporan/{laporan}/edit', [LaporanController::class, 'edit'])->name('laporan.edit');
+    Route::match(['put', 'patch'], 'laporan/{laporan}', [LaporanController::class, 'update'])->name('laporan.update');
+    Route::delete('laporan/{laporan}', [LaporanController::class, 'destroy'])->name('laporan.destroy');
+    Route::patch('laporan/{laporan}/verifikasi', [LaporanController::class, 'verifikasi'])->name('laporan.verifikasi');
+});

@@ -106,21 +106,23 @@
             @else
                 <div class="lpr-photo-placeholder">
                     <span class="lpr-photo-placeholder-icon" aria-hidden="true">⌖</span>
-                    <p>Foto lokasi belum ditambahkan. Tambahkan tautan melalui Edit Laporan.</p>
+                    <p>Foto lokasi belum ditambahkan.</p>
                 </div>
             @endif
 
             <h3 class="lpr-section-title">Deskripsi</h3>
             <p class="lpr-description">{{ $laporan->description ?: 'Tidak ada deskripsi tambahan untuk laporan ini.' }}</p>
 
-            <div class="lpr-actions">
-                <a class="lpr-button" href="{{ route('laporan.edit', $laporan->id) }}">Edit Laporan</a>
-                <form class="lpr-delete-form" action="{{ route('laporan.destroy', $laporan->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
-                    @csrf
-                    @method('DELETE')
-                    <button class="lpr-button lpr-button--danger" type="submit">Hapus Laporan</button>
-                </form>
-            </div>
+            @if (auth()->check() && auth()->user()->role === 'admin')
+                <div class="lpr-actions">
+                    <a class="lpr-button" href="{{ route('laporan.edit', $laporan->id) }}">Edit Laporan</a>
+                    <form class="lpr-delete-form" action="{{ route('laporan.destroy', $laporan->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
+                        @csrf
+                        @method('DELETE')
+                        <button class="lpr-button lpr-button--danger" type="submit">Hapus Laporan</button>
+                    </form>
+                </div>
+            @endif
         </article>
 
         <aside class="lpr-panel" aria-label="Informasi verifikasi">
@@ -145,7 +147,7 @@
             </dl>
         </aside>
 
-        @if (app()->isLocal() || (auth()->check() && auth()->user()->role === 'admin'))
+        @if (auth()->check() && auth()->user()->role === 'admin')
             <section class="lpr-panel" aria-labelledby="lpr-verify-title">
                 <h2 class="lpr-section-title" id="lpr-verify-title">Tinjau laporan</h2>
                 <form class="lpr-verify-form" action="{{ route('laporan.verifikasi', $laporan->id) }}" method="POST">

@@ -176,19 +176,27 @@ Beberapa aspek keamanan yang diperhatikan:
    php artisan migrate
    ```
 
-9. Buat tautan agar foto yang diunggah dapat diakses dari browser:
+9. Buat akun demo agar dapat mencoba login menggunakan NIM:
+
+   ```bash
+   php artisan db:seed
+   ```
+
+   Gunakan NIM `20260000` dan password `password`.
+
+10. Buat tautan agar foto yang diunggah dapat diakses dari browser:
 
    ```bash
    php artisan storage:link
    ```
 
-10. Jalankan server Laravel:
+11. Jalankan server Laravel:
 
    ```bash
    php artisan serve
    ```
 
-11. Buka browser dan akses:
+12. Buka browser dan akses:
 
    ```text
    http://127.0.0.1:8000

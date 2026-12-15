@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -43,6 +44,18 @@ class AuthenticationTest extends TestCase
         $this->assertAuthenticatedAs($user);
         $this->post(route('logout'))->assertRedirect(route('login'));
         $this->assertGuest();
+    }
+
+    public function test_seeded_demo_user_can_log_in_with_nim(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->post(route('login'), [
+            'nim' => '20260000',
+            'password' => 'password',
+        ])->assertRedirect(route('dashboard'));
+
+        $this->assertAuthenticatedAs(User::where('nim', '20260000')->firstOrFail());
     }
 
     public function test_login_rejects_an_invalid_password(): void
