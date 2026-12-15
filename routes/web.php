@@ -30,15 +30,27 @@ Route::middleware('auth')->group(function () {
     Route::get('/student/dashboard', [DashboardController::class, 'student'])
         ->middleware('role:student')
         ->name('student.dashboard');
+
+    // Modul Klaim (pengguna login)
+    Route::get('/claims', [ClaimController::class, 'index'])->name('claims.index');
+    Route::get('/claims/create', [ClaimController::class, 'create'])->name('claims.create');
+    Route::post('/claims', [ClaimController::class, 'store'])->name('claims.store');
+    Route::get('/claims/{claim}/proof', [ClaimController::class, 'proofPhoto'])->name('claims.proof');
+
+    // Modul Klaim (khusus admin)
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/admin/claims', [ClaimController::class, 'adminIndex'])->name('claims.admin');
+        Route::post('/claims/{claim}/approve', [ClaimController::class, 'approve'])->name('claims.approve');
+        Route::post('/claims/{claim}/reject', [ClaimController::class, 'reject'])->name('claims.reject');
+
+        // Modul Serah Terima (khusus admin)
+        Route::get('/handovers', [HandoverRecordController::class, 'index'])->name('handovers.index');
+        Route::post('/handovers', [HandoverRecordController::class, 'store'])->name('handovers.store');
+    });
 });
 
 Route::resource('items', ItemController::class);
 Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
-Route::get('/claims', [ClaimController::class, 'index'])->name('claims.index');
-Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/handovers', [HandoverRecordController::class, 'index'])->name('handovers.index');
-    Route::post('/handovers', [HandoverRecordController::class, 'store'])->name('handovers.store');
-});
 Route::get('laporan/saya', [LaporanController::class, 'saya'])->name('laporan.saya');
 Route::patch('laporan/{laporan}/verifikasi', [LaporanController::class, 'verifikasi'])->name('laporan.verifikasi');
 Route::resource('laporan', LaporanController::class)
