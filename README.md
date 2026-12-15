@@ -1,13 +1,12 @@
-
 # FindIt - Sistem Informasi Barang Hilang dan Ditemukan
 
-**FindIt** merupakan sistem informasi berbasis web yang dirancang untuk membantu mahasiswa dan civitas akademika Universitas Nusantara PGRI Kediri dalam melaporkan, mencari, dan mengelola informasi barang hilang maupun ditemukan di lingkungan kampus.
+FindIt merupakan sistem informasi berbasis web yang dirancang untuk membantu mahasiswa dan civitas akademika Universitas Nusantara PGRI Kediri dalam melaporkan, mencari, dan mengelola informasi barang hilang maupun ditemukan di lingkungan kampus.
 
 ## 1. Latar Belakang
 
-Informasi mengenai barang hilang dan ditemukan di lingkungan kampus sering kali disampaikan melalui grup WhatsApp atau komunikasi secara langsung. Cara tersebut belum sepenuhnya efektif karena informasi mudah tertumpuk, sulit ditelusuri, dan belum memiliki proses verifikasi yang terstruktur.
+Informasi mengenai barang hilang dan ditemukan di lingkungan kampus sering kali disampaikan melalui grup WhatsApp atau komunikasi secara langsung. Cara tersebut belum sepenuhnya efektif karena informasi mudah tertumpuk dan sulit ditelusuri kembali.
 
-FindIt dikembangkan sebagai solusi melalui platform terpusat yang memungkinkan pengguna membuat laporan, mencari informasi barang, serta mengajukan klaim kepemilikan dengan proses verifikasi oleh admin.
+FindIt dikembangkan sebagai solusi melalui platform terpusat yang memungkinkan pengguna membuat laporan, mencari informasi barang, serta mengajukan klaim kepemilikan beserta bukti pendukung.
 
 ## 2. Identifikasi Masalah
 
@@ -15,7 +14,6 @@ Beberapa permasalahan yang menjadi dasar pengembangan FindIt:
 
 - Informasi barang hilang dan ditemukan masih tersebar.
 - Belum tersedia platform khusus untuk mengelola laporan barang.
-- Informasi yang beredar belum tentu terverifikasi.
 - Proses klaim kepemilikan belum terdokumentasi dengan baik.
 - Belum tersedia pencatatan serah terima barang secara terstruktur.
 
@@ -25,13 +23,12 @@ FindIt dikembangkan untuk:
 
 - Memusatkan informasi barang hilang dan ditemukan.
 - Mempermudah proses pelaporan dan pencarian barang.
-- Membantu admin melakukan verifikasi laporan.
 - Mengelola pengajuan klaim kepemilikan.
 - Mendokumentasikan proses pengembalian barang.
 
 ## 4. Keterkaitan dengan SDGs
 
-FindIt mengacu pada **Sustainable Development Goals (SDGs) ke-16: Peace, Justice and Strong Institutions**.
+FindIt mengacu pada Sustainable Development Goals (SDGs) ke-16: Peace, Justice and Strong Institutions.
 
 Keterkaitan tersebut berfokus pada:
 
@@ -42,22 +39,21 @@ Kontribusi FindIt terhadap SDG 16 bersifat tidak langsung melalui penerapan sist
 
 ## 5. Pengguna Sistem
 
-FindIt memiliki dua jenis pengguna:
+Pada tahap pengembangan saat ini, FindIt hanya menyediakan antarmuka untuk satu jenis pengguna, yaitu mahasiswa dan civitas akademika.
 
 | Pengguna | Hak Akses |
 |---|---|
 | Mahasiswa dan Civitas Akademika | Registrasi, login, membuat laporan, mencari barang, mengajukan klaim, dan melihat status laporan |
-| Admin | Memverifikasi laporan, memeriksa klaim, mengelola data, dan mencatat serah terima barang |
+
+Halaman admin belum dikembangkan dan menjadi rencana pengembangan selanjutnya.
 
 ## 6. Alur Kerja Sistem
 
-1. Pengguna melakukan registrasi dan login menggunakan identitas kampus.
+1. Pengguna melakukan registrasi dan login.
 2. Pengguna membuat laporan barang hilang atau ditemukan.
-3. Admin memeriksa dan memverifikasi laporan.
-4. Laporan yang disetujui ditampilkan dalam katalog FindIt.
-5. Pengguna yang merasa memiliki barang dapat mengajukan klaim dengan bukti pendukung.
-6. Admin memeriksa pengajuan klaim.
-7. Jika klaim disetujui, proses serah terima barang dicatat oleh admin.
+3. Laporan ditampilkan dalam katalog FindIt.
+4. Pengguna yang merasa memiliki barang dapat mengajukan klaim dengan bukti pendukung.
+5. Pengguna dapat memantau status laporan dan klaim melalui riwayat status.
 
 ## 7. Fitur Utama
 
@@ -65,12 +61,10 @@ FindIt memiliki dua jenis pengguna:
 |---|---|
 | Autentikasi | Registrasi dan login pengguna |
 | Pelaporan Barang | Membuat laporan kehilangan atau penemuan |
-| Katalog Barang | Melihat informasi barang yang telah diverifikasi |
+| Katalog Barang | Melihat informasi barang yang telah dilaporkan |
 | Pencarian Barang | Mencari barang berdasarkan nama atau kategori |
 | Pengajuan Klaim | Mengajukan kepemilikan barang dengan bukti |
-| Verifikasi Admin | Memeriksa laporan dan klaim |
 | Riwayat Status | Memantau perkembangan laporan dan klaim |
-| Serah Terima | Mencatat proses pengembalian barang |
 
 ## 8. Rancangan Basis Data
 
@@ -78,7 +72,7 @@ FindIt menggunakan lima tabel utama:
 
 | Tabel | Fungsi |
 |---|---|
-| users | Menyimpan data akun pengguna dan admin |
+| users | Menyimpan data akun pengguna |
 | items | Menyimpan informasi barang |
 | reports | Menyimpan laporan kehilangan dan penemuan |
 | claims | Menyimpan pengajuan klaim kepemilikan |
@@ -115,10 +109,8 @@ Pengembangan dilakukan secara kolaboratif menggunakan Git dan GitHub agar setiap
 Beberapa aspek keamanan yang diperhatikan:
 
 - Kata sandi disimpan menggunakan metode hashing.
-- Hak akses admin dan pengguna dibedakan.
-- Laporan harus melalui proses verifikasi.
+- Halaman tertentu hanya dapat diakses setelah pengguna login.
 - Bukti klaim tidak ditampilkan secara publik.
-- Serah terima hanya dicatat setelah klaim disetujui.
 
 ## 12. Cara Instalasi dan Menjalankan Project
 
@@ -184,21 +176,21 @@ Beberapa aspek keamanan yang diperhatikan:
 
 10. Jalankan server Laravel:
 
-   ```bash
-   php artisan serve
-   ```
+    ```bash
+    php artisan serve
+    ```
 
 11. Buka browser dan akses:
 
-   ```text
-   http://127.0.0.1:8000
-   ```
+    ```text
+    http://127.0.0.1:8000
+    ```
 
 ## 13. Status Pengembangan
 
-**Status: Dalam Tahap Pengembangan**
+Status: Dalam Tahap Pengembangan
 
-Pengembangan FindIt dilakukan secara bertahap, mulai dari perancangan basis data, pembuatan modul, integrasi sistem, hingga pengujian aplikasi.
+Saat ini pengembangan berfokus pada halaman untuk mahasiswa. Halaman admin untuk verifikasi laporan dan klaim belum tersedia dan direncanakan pada tahap berikutnya.
 
 Fitur dinyatakan selesai setelah berhasil diimplementasikan dan diuji.
 
@@ -208,6 +200,4 @@ FindIt dirancang bukan sekadar sebagai media pengumuman barang hilang, tetapi se
 
 Melalui pengembangan ini, kami menerapkan konsep analisis sistem, perancangan basis data, pemrograman web, serta kolaborasi pengembangan perangkat lunak untuk menjawab permasalahan nyata di lingkungan kampus.
 
----
-
-**FindIt - Temukan Informasi, Kembalikan Kepemilikan.**
+FindIt - Temukan Informasi, Kembalikan Kepemilikan.
