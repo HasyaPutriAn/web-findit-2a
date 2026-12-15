@@ -71,6 +71,6 @@ class DashboardDataTest extends TestCase
             ->assertSeeText('Halo, Hasya Putri')
             ->assertSeeText('Aula kampus')
             ->assertSeeText('Botol minum biru')
-            ->assertSeeText('Fitur klaim belum tersambung ke database aplikasi');
+            ->assertSeeText('Belum ada pengajuan');
     }
 }

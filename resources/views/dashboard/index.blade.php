@@ -42,7 +42,7 @@
         </a>
         <a class="landing-feature" href="{{ route('claims.index') }}">
             <span class="landing-feature-icon landing-feature-icon--violet" aria-hidden="true">✓</span>
-            <span><strong>Klaim barang</strong><small>Informasi modul dan kesiapan pengajuan.</small></span>
+            <span><strong>Klaim barang</strong><small>Ajukan klaim barang temuan dan pantau statusnya.</small></span>
             <span class="landing-feature-arrow" aria-hidden="true">↗</span>
         </a>
     </div>

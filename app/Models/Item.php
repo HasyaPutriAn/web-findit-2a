@@ -28,6 +28,11 @@ class Item extends Model
         return $this->hasMany(HandoverRecord::class, 'item_id');
     }
 
+    public function claims(): HasMany
+    {
+        return $this->hasMany(Claim::class);
+    }
+
     public function getFotoUrlAttribute(): ?string
     {
         return $this->foto ? Storage::disk('public')->url($this->foto) : null;

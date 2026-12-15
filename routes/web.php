@@ -35,6 +35,13 @@ Route::middleware('auth')->group(function () {
 Route::resource('items', ItemController::class);
 Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 Route::get('/claims', [ClaimController::class, 'index'])->name('claims.index');
+Route::middleware(['auth', 'role:student'])->group(function () {
+    Route::get('/claims/{item}/create', [ClaimController::class, 'create'])->name('claims.create');
+    Route::post('/claims/{item}', [ClaimController::class, 'store'])->name('claims.store');
+});
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::patch('/claims/{claim}/review', [ClaimController::class, 'review'])->name('claims.review');
+});
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/handovers', [HandoverRecordController::class, 'index'])->name('handovers.index');
     Route::post('/handovers', [HandoverRecordController::class, 'store'])->name('handovers.store');

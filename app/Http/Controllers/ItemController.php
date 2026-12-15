@@ -115,6 +115,13 @@ class ItemController extends Controller
     {
         $this->authorizeManage();
         $data = $this->validateItem($request);
+
+        if ($item->claims()->exists() && $data['jenis'] !== 'found') {
+            return redirect()->route('items.edit', $item)
+                ->withInput()
+                ->with('error', 'Jenis barang tidak dapat diubah karena sudah memiliki pengajuan klaim.');
+        }
+
         $oldPhotoPath = $item->foto;
         $newPhotoPath = null;
         $removePhoto = $request->boolean('remove_foto');
@@ -176,9 +183,9 @@ class ItemController extends Controller
     {
         $this->authorizeManage();
 
-        if ($item->laporan()->exists() || $item->handovers()->exists()) {
+        if ($item->laporan()->exists() || $item->handovers()->exists() || $item->claims()->exists()) {
             return redirect()->route('items.show', $item)
-                ->with('error', 'Barang tidak dapat dihapus karena masih digunakan pada laporan atau serah terima.');
+                ->with('error', 'Barang tidak dapat dihapus karena masih digunakan pada laporan, klaim, atau serah terima.');
         }
 
         $photoPath = $item->foto;
